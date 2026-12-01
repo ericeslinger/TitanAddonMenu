@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+- Slash entries now work for addons that catch commands in the chat box instead of
+  registering them (MoveAny's `/move`).
+
 ## 0.4.0
 - Minimap buttons made with LibDBIcon are hidden by default, since the menu replaces them.
   `/addonmenu minimap show` turns that off; `/addonmenu minimap keep <name>` keeps one.

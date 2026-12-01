@@ -92,10 +92,19 @@ local function RunSlash(cmdline)
             i = i + 1
         end
     end
-    -- Fallback: send it through chat like a typed command.
+    -- Not a registered slash command. Some addons (MoveAny's D4Lib, for one)
+    -- do not register commands at all: they hook the chat edit box and catch
+    -- the Enter key. So put the text in the box and press Enter for them first.
     local box = DEFAULT_CHAT_FRAME.editBox
     box:SetText(cmdline)
+    local onKey = box:GetScript("OnKeyDown")
+    if onKey then pcall(onKey, box, "ENTER") end
+    local now = box:GetText() or ""
+    if now == "" then return true end -- a hook took the command and cleared the box
+    -- Otherwise send whatever is in the box (a hook may have rewritten an alias)
+    -- through chat like a typed command.
     ChatEdit_SendText(box, 0)
+    box:SetText("")
     return false
 end
 
